@@ -111,7 +111,10 @@ async function extractPlaylistUrls(playlistUrl, headed) {
           acc.push({
             position: idx,
             title: item.title,
-            url: `https://www.youtube.com/watch?v=${videoId}&list=${listId}&index=${idx}`,
+            // ✅ FIX: &index= removed — it was unreliable due to hidden/deleted
+            // videos in the playlist that YouTube counts but the scraper can't see.
+            // v= and list= are sufficient; YouTube resolves the real position itself.
+            url: `https://www.youtube.com/watch?v=${videoId}&list=${listId}`,
           });
         }
       }

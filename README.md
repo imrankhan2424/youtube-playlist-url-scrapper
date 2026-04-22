@@ -71,3 +71,4 @@ After the script finishes, it will print the results to your terminal and genera
 
 - **"Invalid URL"**: Ensure your URL contains `playlist?list=`.
 - **Not all videos extracted**: If the playlist is massive, YouTube might be throttling the load. The script has built-in retry logic, but extremely large playlists may require running it in `--headed` mode to visually confirm the page is loading.
+- **Missing `&index=` in Output URLs**: This is intentional! The `&index=` parameter has been removed because YouTube includes hidden or deleted videos in its internal count, which makes scraper-generated indexes unreliable. Using just the video ID and playlist ID allows YouTube to dynamically resolve the correct position.
